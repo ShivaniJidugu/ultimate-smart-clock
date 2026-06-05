@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="violet-pink">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dashboard Smart Clock</title>
+    <!-- Premium Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Pro Sidebar -->
+        <nav class="sidebar">
+            <h2>Smart<span class="highlight">Clock</span></h2>
+            <button onclick="switchTab('digital-tab')" class="active"><i class="fa-solid fa-calculator"></i> Digital Clock</button>
+            <button onclick="switchTab('analog-tab')"><i class="fa-solid fa-clock"></i> Analog Clock</button>
+            <button onclick="switchTab('alarm-tab')"><i class="fa-solid fa-bell"></i> Alarm Hub</button>
+            <button onclick="switchTab('stopwatch-tab')"><i class="fa-solid fa-stopwatch"></i> Stopwatch</button>
+            <button onclick="switchTab('weather-tab')"><i class="fa-solid fa-cloud-sun"></i> AP Weather</button>
+            <button onclick="switchTab('water-tab')"><i class="fa-solid fa-glass-water"></i> Water Tracker</button>
+            <button onclick="switchTab('music-tab')"><i class="fa-solid fa-music"></i> Relaxation Music</button>
+            
+            <!-- 5 User Preference Themes Picker -->
+            <div class="theme-picker-zone">
+                <label for="theme-selector"><i class="fa-solid fa-palette"></i> Active Theme:</label>
+                <select id="theme-selector" onchange="applyUserTheme()">
+                    <option value="violet-pink" selected>Cyber Violet Pink (New Mix)</option>
+                    <option value="orange">Sunset Orange (Premium Mix)</option>
+                    <option value="orchid">Orchid Fusion (Dark)</option>
+                    <option value="cyber">Midnight Cyber (Blue)</option>
+                    <option value="aura">Aura Glow (Light Pink)</option>
+                </select>
+            </div>
+        </nav>
+
+        <!-- Centered Core Content Window Frame -->
+        <main class="content">
+            
+            <!-- Digital Clock Section -->
+            <section id="digital-tab" class="tab-content active-tab">
+                <h1>Digital Clock Room</h1>
+                <div class="selector-zone">
+                    <label>Select Country: </label>
+                    <select id="digi-select">
+                        <option value="Asia/Kolkata">India (IST)</option>
+                        <option value="America/New_York">USA (New York)</option>
+                        <option value="Europe/London">UK (London)</option>
+                        <option value="Asia/Tokyo">Japan (Tokyo)</option>
+                    </select>
+                </div>
+                <div class="clock-card">
+                    <h2 id="digi-country-title">India (IST)</h2>
+                    <div id="digital-screen" class="time-display">00:00:00 PM</div>
+                </div>
+            </section>
+
+            <!-- Analog Clock Section -->
+            <section id="analog-tab" class="tab-content">
+                <h1>Analog Clock Room</h1>
+                <div class="selector-zone">
+                    <label>Select Country: </label>
+                    <select id="ana-select">
+                        <option value="Asia/Kolkata">India (IST)</option>
+                        <option value="America/New_York">USA (New York)</option>
+                        <option value="Europe/London">UK (London)</option>
+                        <option value="Asia/Tokyo">Japan (Tokyo)</option>
+                    </select>
+                </div>
+                <div class="clock-card flex-center">
+                    <h2 id="ana-country-title" style="margin-bottom: 20px;">India (IST)</h2>
+                    <div class="analog-clock">
+                        <div class="hand hour-hand" id="ana-hour"></div>
+                        <div class="hand minute-hand" id="ana-minute"></div>
+                        <div class="hand second-hand" id="ana-second"></div>
+                        <div class="center-dot"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alarm Hub Section -->
+            <section id="alarm-tab" class="tab-content">
+                <h1>Pro Alarm System</h1>
+                <div class="clock-card flex-center">
+                    <i class="fa-solid fa-bell-ring alarm-icon-animate" id="alarm-bell-icon"></i>
+                    <input type="time" id="alarm-time-input" class="pro-input">
+                    <div class="btn-row">
+                        <button onclick="setAlarm()">Set Alarm</button>
+                        <button onclick="stopAlarm()" style="background: #e74c3c;">Stop Alarm</button>
+                    </div>
+                    <!-- Added a quick audio interaction tester button -->
+                    <button onclick="testAlarmSound()" style="background: rgba(255,255,255,0.15); border: 1px solid var(--highlight); margin-top: 15px; padding: 6px 15px; font-size: 12px; border-radius: 8px;">🔊 Test Alarm Sound Tone</button>
+                    <p id="alarm-status-bar" style="margin-top: 15px;">No alarm active currently.</p>
+                </div>
+            </section>
+
+            <!-- Stopwatch Section -->
+            <section id="stopwatch-tab" class="tab-content">
+                <h1>Precision Stopwatch</h1>
+                <div class="clock-card flex-center">
+                    <div id="stopwatch-screen" class="time-display" style="font-size: 3.5rem;">00:00:00.<span style="font-size: 2rem;">00</span></div>
+                    <div class="btn-row">
+                        <button onclick="startStopwatch()" style="background: #2ecc71;">Start</button>
+                        <button onclick="pauseStopwatch()" style="background: #f1c40f;">Pause</button>
+                        <button onclick="resetStopwatch()" style="background: #e74c3c;">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AP Weather Section -->
+            <section id="weather-tab" class="tab-content">
+                <h1>Andhra Pradesh Weather Station</h1>
+                <div class="center-wrapper">
+                    <div class="input-group">
+                        <input type="text" id="weather-city-input" placeholder="Enter AP City (e.g., Guntur, Vizag)...">
+                        <button onclick="getAPWeather()">Search Report</button>
+                    </div>
+                    <div id="weather-display-card" class="weather-pro-card" style="display: none;">
+                        <h2 id="w-city-name">Guntur, AP</h2>
+                        <p id="w-condition">Condition: Clear Sky</p>
+                        <h3 id="w-celsius">32°C</h3>
+                        <p id="w-humidity-level">Humidity: 50%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Water Tracker Section -->
+            <section id="water-tab" class="tab-content">
+                <h1>Hydration Reminder</h1>
+                <div class="clock-card flex-center">
+                    <i class="fa-solid fa-droplet" style="font-size: 3.5rem; color: #3498db; margin-bottom: 10px;"></i>
+                    <input type="number" id="water-input-gap" placeholder="Interval in Minutes..." min="1" class="pro-input" style="font-size: 1.2rem; width: 100%;">
+                    <div class="btn-row">
+                        <button onclick="initWaterTracker()">Start Loop</button>
+                        <button onclick="disableWaterTracker()" style="background: #e74c3c;">Stop</button>
+                    </div>
+                    <p id="water-status-bar" style="margin-top: 15px;"></p>
+                </div>
+            </section>
+
+            <!-- Relaxation Music Section -->
+            <section id="music-tab" class="tab-content">
+                <h1>Relaxation Audio Studio</h1>
+                <div class="clock-card flex-center">
+                    <i class="fa-solid fa-compact-disc fa-spin" style="font-size: 4rem; color: var(--highlight); margin-bottom: 15px;"></i>
+                    <h3 id="current-song-title">Track 1: Calm Nature Lofi</h3>
+                    
+                    <audio id="main-audio-player" controls style="margin: 20px 0; width: 100%;">
+                        <source id="audio-source" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+
+                    <div class="playlist-grid">
+                        <button onclick="changeTrack('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', 'Track 1: Calm Nature Lofi')">Song 1</button>
+                        <button onclick="changeTrack('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', 'Track 2: Deep Focus')">Song 2</button>
+                        <button onclick="changeTrack('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3', 'Track 3: Meditation')">Song 3</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Fallback Backup High-Frequency Standard Alarm Audio -->
+    <audio id="system-alarm-audio" loop preload="auto">
+        <source src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" type="audio/ogg">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" type="audio/wav">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
